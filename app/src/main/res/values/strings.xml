@@ -1,0 +1,39 @@
+<resources>
+    <string name="app_name">TransitTracker</string>
+
+    <!-- MainActivity -->
+    <string name="gps_status_label">GPS Status:</string>
+    <string name="gps_status_default">Initializing...</string>
+    <string name="network_status_label">Network Status:</string>
+    <string name="network_status_default">Unknown</string>
+    <string name="last_sync_label">Last Sync:</string>
+    <string name="last_sync_default">Never</string>
+    <string name="bus_id_label">Bus ID:</string>
+    <string name="bus_id_default">Not Set</string>
+    <string name="configure_bus_id_button">Configure Bus ID</string>
+    <string name="exit_kiosk_button">Exit Kiosk (Admin)</string>
+
+    <!-- ConfigurationActivity -->
+    <string name="title_activity_configuration">Bus ID Configuration</string>
+    <string name="enter_bus_id_hint">Enter Bus ID</string>
+    <string name="save_bus_id_button">Save Bus ID</string>
+    <string name="enter_admin_pin_label">Enter Admin PIN</string>
+    <string name="submit_pin_button">Submit</string>
+    <string name="bus_id_saved_toast">Bus ID saved successfully.</string>
+    <string name="bus_id_empty_toast">Bus ID cannot be empty.</string>
+    <string name="invalid_pin_toast">Invalid PIN.</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Location Tracking</string>
+    <string name="notification_channel_description">Persistent notification for location tracking service.</string>
+    <string name="tracking_notification_title">Transit Tracker Active</string>
+    <string name="tracking_notification_text">Tracking bus location...</string>
+
+    <!-- Permissions -->
+    <string name="permission_required_title">Permission Required</string>
+    <string name="location_permission_denied_message">Location permission is required to track the bus. Please enable it in settings.</string>
+    <string name="background_location_permission_denied_message">Background location permission is required for continuous tracking. Please enable \'Allow all the time\' in settings.</string>
+    <string name="settings_button">Settings</string>
+    <string name="ok_button">OK</string>
+
+</resources> 
