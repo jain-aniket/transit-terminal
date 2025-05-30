@@ -75,18 +75,32 @@ class LocationTrackingService : Service() {
 
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(locationResult: LocationResult) {
+                Timber.i("onLocationResult received. Has lastLocation: ${locationResult.lastLocation != null}")
                 locationResult.lastLocation?.let { location ->
-                    Timber.v("New location: ${location.latitude}, ${location.longitude}")
+                    Timber.v("New location: ${location.latitude}, ${location.longitude}, Accuracy: ${location.accuracy}m, Provider: ${location.provider}, Speed: ${location.speed}, Bearing: ${location.bearing}")
                     _lastLocation.postValue(location)
-                    _gpsStatus.postValue("Fix Acquired: Accuracy ${location.accuracy}m")
+                    val newStatus = "Fix Acquired: Accuracy ${location.accuracy}m"
+                    _gpsStatus.postValue(newStatus)
+                    Timber.i("GPS Status updated to: $newStatus")
                     processNewLocation(location)
+                } ?: run {
+                    Timber.w("onLocationResult received but lastLocation is null. Locations in result: ${locationResult.locations.map { "Acc: ${it.accuracy}, Time: ${it.time}" }}")
                 }
             }
 
             override fun onLocationAvailability(availability: LocationAvailability) {
+                Timber.i("onLocationAvailability received. isLocationAvailable: ${availability.isLocationAvailable}")
                 if (!availability.isLocationAvailable) {
-                    Timber.w("Location not available")
+                    Timber.w("Location is NOT available according to onLocationAvailability.")
                     _gpsStatus.postValue("Signal Lost / Unavailable")
+                    Timber.i("GPS Status updated to: Signal Lost / Unavailable")
+                } else {
+                    Timber.i("Location IS available according to onLocationAvailability. Waiting for onLocationResult.")
+                    // If status is "Starting...", it means we are still waiting for the first fix.
+                    // We don't want to overwrite "Fix Acquired..." if it was already set.
+                    if (_gpsStatus.value == "Starting..." || _gpsStatus.value == null) {
+                        // It's okay to leave it as "Starting..." or let onLocationResult update it.
+                    }
                 }
             }
         }
@@ -132,27 +146,38 @@ class LocationTrackingService : Service() {
     }
 
     private fun startForegroundTracking() {
+        Timber.d("startForegroundTracking called. Current _isTracking value: ${_isTracking.value}")
         if (_isTracking.value == true) {
-            Timber.d("Tracking already in progress.")
+            Timber.d("Tracking already in progress. Skipping requestLocationUpdates.")
             return
         }
+
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             Timber.e("Location permission not granted. Cannot start tracking.")
             _gpsStatus.postValue("Permission Denied")
-            stopSelf() // Stop if permissions are missing
+            _isTracking.postValue(false) // Ensure tracking state is false
+            stopSelf()
             return
         }
+
         try {
-            _isTracking.postValue(true)
             _gpsStatus.postValue("Starting...")
+            Timber.i("GPS Status set to 'Starting...'")
             startForeground(Constants.NOTIFICATION_ID, NotificationUtils.buildForegroundNotification(this))
+            Timber.i("requestLocationUpdates about to be called. LocationRequest: interval=${locationRequest.interval}, fastestInterval=${locationRequest.fastestInterval}, priority=${locationRequest.priority}")
             fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, Looper.getMainLooper())
-            Timber.i("Location tracking started.")
-        } catch (unlikely: SecurityException) {
-            Timber.e(unlikely, "Lost location permission.")
+            _isTracking.postValue(true) // Set tracking to true AFTER successful request initiation
+            Timber.i("Location tracking successfully initiated and _isTracking set to true.")
+        } catch (secEx: SecurityException) {
+            Timber.e(secEx, "SecurityException during startForegroundTracking (lost location permission?).")
             _isTracking.postValue(false)
             _gpsStatus.postValue("Permission Error")
             stopSelf()
+        } catch (ex: Exception) {
+            Timber.e(ex, "Generic Exception during startForegroundTracking.")
+            _isTracking.postValue(false)
+            _gpsStatus.postValue("Error: ${ex.javaClass.simpleName}")
+            stopSelf() // Stop if there's an error starting
         }
     }
 
@@ -253,10 +278,12 @@ class LocationTrackingService : Service() {
         stopDataTransmissionTimer()
         if (_isTracking.value == true) { // Ensure updates are removed if service is killed unexpectedly
              try {
+                Timber.d("onDestroy: Removing location updates as service is destroying and was tracking.")
                 fusedLocationClient.removeLocationUpdates(locationCallback)
             } catch (ex: Exception) {
                 Timber.w(ex, "Error trying to remove location updates on destroy")
             }
         }
+        _isTracking.postValue(false) // Ensure tracking state is reset
     }
 } 
