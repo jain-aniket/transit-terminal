@@ -13,8 +13,8 @@ object Constants {
 
     // Location Tracking
     const val LOCATION_UPDATE_INTERVAL_MS = 10000L // 10 seconds for GPS updates
-    const val FASTEST_LOCATION_INTERVAL_MS = 5000L // 5 seconds if available sooner
-    const val DATA_TRANSMISSION_INTERVAL_SECONDS = 30L // Send data every 30 seconds
+    const val FASTEST_LOCATION_INTERVAL_MS = 10000L // 5 seconds if available sooner
+    const val DATA_TRANSMISSION_INTERVAL_SECONDS = 10L // Send data every 30 seconds
 
     // Foreground Service
     const val NOTIFICATION_CHANNEL_ID = "LocationTrackingChannel"
