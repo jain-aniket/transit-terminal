@@ -39,3 +39,9 @@ Other information (Not relevant for application development, just here for conte
 Please, create a highly detailed plan for the structure and then implementation of the android application based on the guidelines and specifications above.
 
 
+
+- figure out hardware 
+- figure out actual server deployment 
+- make the UI prettier 
+- contact the Berkeley Transit guys 
+- make a more complete example with a static GTFS feed 
