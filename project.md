@@ -45,3 +45,4 @@ Please, create a highly detailed plan for the structure and then implementation 
 - make the UI prettier 
 - contact the Berkeley Transit guys 
 - make a more complete example with a static GTFS feed 
+- better handling of backlog of multiple unsent points
