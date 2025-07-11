@@ -34,6 +34,10 @@ import datetime
 import redis
 from google.transit import gtfs_realtime_pb2
 
+from dotenv import load_dotenv
+
+load_dotenv() # This line loads the variables from .env
+
 app = Flask(__name__)
 
 # -----------------------------------------------------------------------------
@@ -243,5 +247,5 @@ def gtfs_rt():
                     mimetype="application/x-protobuf",
                     headers={"Content-Disposition": "attachment; filename=gtfs-rt.pb"})
 
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=4004, debug=True)
+# if __name__ == '__main__':
+#     app.run(host='0.0.0.0', port=4004, debug=True)
