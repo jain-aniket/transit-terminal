@@ -16,12 +16,18 @@
     <!-- ConfigurationActivity -->
     <string name="title_activity_configuration">Bus ID Configuration</string>
     <string name="enter_bus_id_hint">Enter Bus ID</string>
-    <string name="save_bus_id_button">Save Bus ID</string>
-    <string name="enter_admin_pin_label">Enter Admin PIN</string>
+    <string name="save_bus_id_button">SAVE BUS ID</string>
+    <string name="enter_admin_pin_label">Admin Password</string>
     <string name="submit_pin_button">Submit</string>
     <string name="bus_id_saved_toast">Bus ID saved successfully.</string>
     <string name="bus_id_empty_toast">Bus ID cannot be empty.</string>
     <string name="invalid_pin_toast">Invalid PIN.</string>
+
+    <!-- Dialog -->
+    <string name="admin_password_title">Admin Password</string>
+    <string name="admin_password_description">Enter admin password to configure Bus ID.</string>
+    <string name="cancel_button">Cancel</string>
+    <string name="submit_button">Submit</string>
 
     <!-- Notifications -->
     <string name="notification_channel_name">Location Tracking</string>

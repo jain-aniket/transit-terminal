@@ -68,6 +68,17 @@ class LocationRepository(
         }
     }
 
+    suspend fun clearAllLocationData() {
+        withContext(Dispatchers.IO) {
+            try {
+                locationDao.clearAllLocationData()
+                Timber.i("All location data cleared from database")
+            } catch (e: Exception) {
+                Timber.e(e, "Error clearing location data")
+            }
+        }
+    }
+
     // Example of how you might handle batch sending
     suspend fun sendBatchLocationDataToServer(dataList: List<LocationData>): Boolean {
         if (dataList.isEmpty()) return true

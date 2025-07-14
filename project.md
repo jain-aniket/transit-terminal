@@ -40,15 +40,28 @@ Please, create a highly detailed plan for the structure and then implementation 
 
 
 
-- figure out hardware 
-- figure out actual server deployment 
-- redis
-- docker
-- google cloud run 
+figure out actual server deployment 
+- redis (DONE)
+- docker (DONE)
+- google cloud run (DONE)
 - domain
 - CDN 
-- make the UI prettier 
+
+make the UI prettier 
+- material 3 (DONE)
+- fix light/dark theme clashes (DONE)
+- fix light theme PIN entry 
 - change "last sync" to "time ago" instead of timestamp
-- contact the Berkeley Transit guys 
-- make a more complete example with a static GTFS feed 
+
+functionality 
+- fix 334 unsent points on install (DONE)
+- fix insta-crash on real device (DONE)
 - better handling of backlog of multiple unsent points
+- UNIT GODDAMN TESTING
+- pin dialog for exiting kiosk mode
+
+Demo
+- contact the Berkeley Transit guys (DONE)
+- make a more complete example with a static GTFS feed (DONE)
+- figure out hardware 
+

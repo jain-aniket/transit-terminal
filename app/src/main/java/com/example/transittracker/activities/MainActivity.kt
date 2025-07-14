@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -21,6 +22,7 @@ import com.example.transittracker.receivers.AppDeviceAdminReceiver
 import com.example.transittracker.services.LocationTrackingService
 import com.example.transittracker.utils.PermissionUtils
 import com.example.transittracker.viewmodel.MainViewModel
+import com.google.android.gms.common.GoogleApiAvailability
 import timber.log.Timber
 import java.text.SimpleDateFormat
 import java.util.*
@@ -58,28 +60,59 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        setTitle(R.string.app_name)
+        try {
+            super.onCreate(savedInstanceState)
+            
+            // Apply theme before setting content view
+            com.example.transittracker.utils.ThemeManager.applyThemeToActivity(this)
+            
+            Log.i("MainActivity", "onCreate started")
+            
+            binding = ActivityMainBinding.inflate(layoutInflater)
+            setContentView(binding.root)
+            setTitle(R.string.app_name)
+            Log.i("MainActivity", "Layout inflated successfully")
 
-        devicePolicyManager = getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        adminComponentName = ComponentName(this, AppDeviceAdminReceiver::class.java)
-
-        setupObservers()
-        setupClickListeners()
-
-        viewModel.isBusIdConfigured.observe(this) { isConfigured ->
-            if (isConfigured) {
-                Timber.d("Bus ID is configured.")
-                checkPermissionsAndProceed()
+            // Check Google Play Services availability
+            val googleApiAvailability = GoogleApiAvailability.getInstance()
+            val resultCode = googleApiAvailability.isGooglePlayServicesAvailable(this)
+            if (resultCode != com.google.android.gms.common.ConnectionResult.SUCCESS) {
+                Log.w("MainActivity", "Google Play Services not available: $resultCode")
+                Toast.makeText(this, "Google Play Services not available. Some features may not work.", Toast.LENGTH_LONG).show()
             } else {
-                Timber.d("Bus ID not configured. Launching ConfigurationActivity.")
-                startActivity(ConfigurationActivity.newIntent(this))
+                Log.i("MainActivity", "Google Play Services available")
             }
+
+            devicePolicyManager = getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+            adminComponentName = ComponentName(this, AppDeviceAdminReceiver::class.java)
+            Log.i("MainActivity", "Device policy manager initialized")
+
+            setupObservers()
+            setupClickListeners()
+            Log.i("MainActivity", "Observers and click listeners setup complete")
+
+            viewModel.isBusIdConfigured.observe(this) { isConfigured ->
+                try {
+                    if (isConfigured) {
+                        Timber.d("Bus ID is configured.")
+                        checkPermissionsAndProceed()
+                    } else {
+                        Timber.d("Bus ID not configured. Launching ConfigurationActivity.")
+                        startActivity(ConfigurationActivity.newIntent(this))
+                    }
+                } catch (e: Exception) {
+                    Log.e("MainActivity", "Error in bus ID observer: ${e.message}", e)
+                }
+            }
+            // Initial load
+            viewModel.loadInitialData()
+            Log.i("MainActivity", "onCreate completed successfully")
+        } catch (e: Exception) {
+            Log.e("MainActivity", "Critical error in onCreate: ${e.message}", e)
+            // Show a simple error message to user
+            Toast.makeText(this, "App initialization failed. Please restart.", Toast.LENGTH_LONG).show()
+            finish()
         }
-        // Initial load
-        viewModel.loadInitialData()
     }
 
     override fun onResume() {
@@ -99,13 +132,8 @@ class MainActivity : AppCompatActivity() {
         viewModel.networkStatus.observe(this) {
             binding.tvNetworkStatusValue.text = it ?: getString(R.string.network_status_default)
         }
-        viewModel.lastSyncTime.observe(this) { timestamp ->
-            if (timestamp > 0) {
-                binding.tvLastSyncValue.text = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date(timestamp))
-            } else {
-                binding.tvLastSyncValue.text = getString(R.string.last_sync_default)
-            }
-        }
+        // Last sync time removed from UI design
+        // viewModel.lastSyncTime.observe(this) { ... }
         viewModel.unsentPointsCount.observe(this) {
             binding.tvUnsentDataValue.text = it?.toString() ?: "0"
         }
@@ -127,6 +155,13 @@ class MainActivity : AppCompatActivity() {
         }
         binding.btnExitKiosk.setOnClickListener {
             showPinDialogForKioskExit()
+        }
+        
+        // Theme toggle listener
+        binding.ivThemeToggle.setOnClickListener {
+            com.example.transittracker.utils.ThemeManager.toggleTheme(this)
+            // Recreate activity to apply new theme
+            recreate()
         }
     }
 

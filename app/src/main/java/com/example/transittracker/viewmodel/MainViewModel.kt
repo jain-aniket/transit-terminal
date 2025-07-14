@@ -4,10 +4,12 @@ import android.app.Application
 import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.example.transittracker.data.local.AppDatabase
 import com.example.transittracker.data.local.SharedPreferencesManager
 import com.example.transittracker.receivers.AppDeviceAdminReceiver
 import com.example.transittracker.services.LocationTrackingService
@@ -16,9 +18,10 @@ import timber.log.Timber
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val sharedPrefsManager = SharedPreferencesManager(application.applicationContext)
-    private val devicePolicyManager = application.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-    private val adminComponentName = ComponentName(application, AppDeviceAdminReceiver::class.java)
+    private val sharedPrefsManager: SharedPreferencesManager
+    private val devicePolicyManager: DevicePolicyManager
+    private val adminComponentName: ComponentName
+    private val locationRepository: com.example.transittracker.data.repository.LocationRepository
 
     private val _busId = MutableLiveData<String?>()
     val busId: LiveData<String?> = _busId
@@ -38,14 +41,57 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val unsentPointsCount: LiveData<Int> = LocationTrackingService.unsentPointsCount
 
     init {
-        loadInitialData()
+        try {
+            Log.i("MainViewModel", "Initializing MainViewModel")
+            sharedPrefsManager = SharedPreferencesManager(application.applicationContext)
+            devicePolicyManager = application.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+            adminComponentName = ComponentName(application, AppDeviceAdminReceiver::class.java)
+            
+            // Initialize location repository for database operations
+            val db = AppDatabase.getDatabase(application.applicationContext)
+            locationRepository = com.example.transittracker.data.repository.LocationRepository(db.locationDao(), com.example.transittracker.data.remote.ApiClient.instance)
+            
+            Log.i("MainViewModel", "MainViewModel initialization completed")
+        } catch (e: Exception) {
+            Log.e("MainViewModel", "Error initializing MainViewModel: ${e.message}", e)
+            throw e
+        }
     }
 
     fun loadInitialData() {
-        val currentBusId = sharedPrefsManager.getBusId()
-        _busId.value = currentBusId
-        _isBusIdConfigured.value = sharedPrefsManager.isBusIdConfigured()
-        checkKioskModeStatus()
+        try {
+            Log.i("MainViewModel", "Loading initial data")
+            
+            // Check if database needs to be cleared (first launch or after update)
+            if (!sharedPrefsManager.isDatabaseCleared()) {
+                Log.i("MainViewModel", "First launch detected, clearing any existing location data")
+                clearDatabaseOnFirstLaunch()
+            }
+            
+            val currentBusId = sharedPrefsManager.getBusId()
+            _busId.value = currentBusId
+            _isBusIdConfigured.value = sharedPrefsManager.isBusIdConfigured()
+            checkKioskModeStatus()
+            Log.i("MainViewModel", "Initial data loaded successfully")
+        } catch (e: Exception) {
+            Log.e("MainViewModel", "Error loading initial data: ${e.message}", e)
+            // Set default values to prevent crashes
+            _busId.value = null
+            _isBusIdConfigured.value = false
+            _isKioskModeActive.value = false
+        }
+    }
+
+    private fun clearDatabaseOnFirstLaunch() {
+        viewModelScope.launch {
+            try {
+                locationRepository.clearAllLocationData()
+                sharedPrefsManager.markDatabaseCleared()
+                Log.i("MainViewModel", "Database cleared successfully on first launch")
+            } catch (e: Exception) {
+                Log.e("MainViewModel", "Error clearing database on first launch: ${e.message}", e)
+            }
+        }
     }
 
     fun checkAdminPin(pin: String): Boolean {

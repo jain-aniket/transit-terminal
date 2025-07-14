@@ -5,7 +5,12 @@ object Constants {
     const val SHARED_PREFS_NAME = "TransitTrackerPrefs"
     const val KEY_BUS_ID = "bus_id"
     const val KEY_ADMIN_PIN_HASH = "admin_pin_hash"
+    const val KEY_THEME_MODE = "theme_mode"
     const val DEFAULT_ADMIN_PIN = "1234" // Store a hashed version of this
+
+    // Theme modes
+    const val THEME_MODE_DARK = "dark"
+    const val THEME_MODE_LIGHT = "light"
 
     // Network
     const val BASE_URL = "http://10.0.0.27:4004" // Replace with your actual backend URL

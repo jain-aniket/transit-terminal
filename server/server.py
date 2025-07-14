@@ -247,5 +247,5 @@ def gtfs_rt():
                     mimetype="application/x-protobuf",
                     headers={"Content-Disposition": "attachment; filename=gtfs-rt.pb"})
 
-# if __name__ == '__main__':
-#     app.run(host='0.0.0.0', port=4004, debug=True)
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=4004, debug=True)

@@ -41,6 +41,10 @@
             android:name=".activities.ConfigurationActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".activities.DiagnosticActivity"
+            android:exported="true" />
+
         <service
             android:name=".services.LocationTrackingService"
             android:foregroundServiceType="location"

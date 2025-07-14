@@ -25,4 +25,7 @@ interface LocationDao {
 
     @Query("SELECT COUNT(*) FROM location_data_table WHERE isSent = 0")
     suspend fun getUnsentLocationDataCount(): Int
+
+    @Query("DELETE FROM location_data_table")
+    suspend fun clearAllLocationData()
 } 
