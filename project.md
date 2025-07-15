@@ -58,11 +58,12 @@ functionality
 - fix 334 unsent points on install (DONE)
 - fix insta-crash on real device (DONE)
 - exit kiosk mode (DONE)
+- way to pause transmission !! (DONE)
+- better handling points when in bus ID config screen (DONE) (sends unsent, doesn't get new)
 - better handling of backlog of multiple unsent points
-- better handling points when in bus ID config screen
 - UNIT GODDAMN TESTING
-- way to pause transmission !! :sob:
-- swap light/dark theme during ID config reverts ID choice
+- BUG: swapping light/dark theme during ID config reverts ID choice
+- FIGURE OUT WHAT NEEDS TO BE IN GIT IGNORE
 
 Demo
 - contact the Berkeley Transit guys (DONE)
