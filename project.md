@@ -51,14 +51,16 @@ make the UI prettier
 - material 3 (DONE)
 - fix light/dark theme clashes (DONE)
 - fix light theme PIN entry 
-- change "last sync" to "time ago" instead of timestamp
+- change latest timestamp from "last sync at timestamp" to "time ago in seconds" 
 
 functionality 
 - fix 334 unsent points on install (DONE)
 - fix insta-crash on real device (DONE)
+- exit kiosk mode (DONE)
 - better handling of backlog of multiple unsent points
+- better handling points when in bus ID config screen
 - UNIT GODDAMN TESTING
-- pin dialog for exiting kiosk mode
+- way to pause transmission !! :sob:
 
 Demo
 - contact the Berkeley Transit guys (DONE)
