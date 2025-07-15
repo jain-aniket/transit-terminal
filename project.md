@@ -52,6 +52,7 @@ make the UI prettier
 - fix light/dark theme clashes (DONE)
 - fix light theme PIN entry 
 - change latest timestamp from "last sync at timestamp" to "time ago in seconds" 
+- change homescreen buttons including kiosk button to be rounder/pill/pebble
 
 functionality 
 - fix 334 unsent points on install (DONE)
@@ -61,9 +62,11 @@ functionality
 - better handling points when in bus ID config screen
 - UNIT GODDAMN TESTING
 - way to pause transmission !! :sob:
+- swap light/dark theme during ID config reverts ID choice
 
 Demo
 - contact the Berkeley Transit guys (DONE)
 - make a more complete example with a static GTFS feed (DONE)
 - figure out hardware 
+- figure out SIM stuff
 
