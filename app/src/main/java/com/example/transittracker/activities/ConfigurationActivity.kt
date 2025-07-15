@@ -46,6 +46,16 @@ class ConfigurationActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        com.example.transittracker.utils.AppForegroundState.isConfigActivityVisible = true
+    }
+
+    override fun onPause() {
+        super.onPause()
+        com.example.transittracker.utils.AppForegroundState.isConfigActivityVisible = false
+    }
+
     private fun setupObservers() {
         viewModel.busIdSaveStatus.observe(this) { (success, message) ->
             message?.let {

@@ -196,6 +196,11 @@ class LocationTrackingService : Service() {
     }
 
     private fun processNewLocation(location: Location) {
+        // Skip saving if ConfigurationActivity is visible
+        if (com.example.transittracker.utils.AppForegroundState.isConfigActivityVisible) {
+            Timber.i("Skipping location save: ConfigurationActivity is visible.")
+            return
+        }
         val busId = currentBusId ?: return // Should always have busId if tracking is active
 
         val locationData = LocationData(
