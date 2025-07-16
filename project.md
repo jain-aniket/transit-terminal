@@ -50,9 +50,9 @@ figure out actual server deployment
 make the UI prettier 
 - material 3 (DONE)
 - fix light/dark theme clashes (DONE)
+- change homescreen buttons including kiosk button to be rounder/pill/pebble (DONE)
 - fix light theme PIN entry 
 - change latest timestamp from "last sync at timestamp" to "time ago in seconds" 
-- change homescreen buttons including kiosk button to be rounder/pill/pebble
 
 functionality 
 - fix 334 unsent points on install (DONE)
