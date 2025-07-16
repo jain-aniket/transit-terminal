@@ -41,33 +41,33 @@ Please, create a highly detailed plan for the structure and then implementation 
 
 
 figure out actual server deployment 
-- redis (DONE)
-- docker (DONE)
-- google cloud run (DONE)
-- domain
-- CDN 
+- [x] redis
+- [x] docker (DONE)
+- [x] google cloud run (DONE)
+- [ ] domain
+- [ ] CDN 
 
 make the UI prettier 
-- material 3 (DONE)
-- fix light/dark theme clashes (DONE)
-- change homescreen buttons including kiosk button to be rounder/pill/pebble (DONE)
-- fix light theme PIN entry 
-- change latest timestamp from "last sync at timestamp" to "time ago in seconds" 
+- [x] material 3 
+- [x] fix light/dark theme clashes 
+- [x] change homescreen buttons including kiosk button to be rounder/pill/pebble 
+- [ ] fix light theme PIN entry 
+- [ ] change latest timestamp from "last sync at timestamp" to "time ago in seconds" 
 
 functionality 
-- fix 334 unsent points on install (DONE)
-- fix insta-crash on real device (DONE)
-- exit kiosk mode (DONE)
-- way to pause transmission !! (DONE)
-- better handling points when in bus ID config screen (DONE) (sends unsent, doesn't get new)
-- better handling of backlog of multiple unsent points
-- UNIT GODDAMN TESTING
-- BUG: swapping light/dark theme during ID config reverts ID choice
-- FIGURE OUT WHAT NEEDS TO BE IN GIT IGNORE
+- [x] fix 334 unsent points on install
+- [x] fix insta-crash on real device
+- [x] exit kiosk mode 
+- [x] way to pause transmission !! 
+- [x] better handling points when in bus ID config screen (sends unsent, doesn't get new)
+- [x] figure out what needs to be in gitignore 
+- [ ] better handling of backlog of multiple unsent points
+- [ ] UNIT GODDAMN TESTING
+- [ ] BUG: swapping light/dark theme during ID config reverts ID choice
 
 Demo
-- contact the Berkeley Transit guys (DONE)
-- make a more complete example with a static GTFS feed (DONE)
-- figure out hardware 
-- figure out SIM stuff
+- [x] contact the Berkeley Transit guys
+- [ ] make a more complete example with a static GTFS feed 
+- [ ] figure out hardware 
+- [ ] figure out SIM stuff
 
