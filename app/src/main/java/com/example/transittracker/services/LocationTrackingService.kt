@@ -239,22 +239,36 @@ class LocationTrackingService : Service() {
     }
 
     private suspend fun sendAllCachedData() {
-        val unsentData = locationRepository.getUnsentLocationData()
-        if (unsentData.isNotEmpty()) {
-            Timber.i("Found ${unsentData.size} unsent data points. Attempting to send.")
-            // Attempt to send one by one, or batch if API supports
-            var allSuccessful = true
-            for (dataPoint in unsentData) {
-                val success = locationRepository.sendLocationDataToServer(dataPoint)
-                if (success) {
-                    _lastSyncTime.postValue(System.currentTimeMillis())
-                } else {
-                    allSuccessful = false
-                    Timber.w("Failed to send a data point (ID: ${dataPoint.id}). Will retry later.")
-                    break // Stop trying if one fails to avoid spamming and preserve order
-                }
+        // val unsentData = locationRepository.getUnsentLocationData()
+        // if (unsentData.isNotEmpty()) {
+        //     Timber.i("Found ${unsentData.size} unsent data points. Attempting to send.")
+        //     // Attempt to send one by one, or batch if API supports
+        //     var allSuccessful = true
+        //     for (dataPoint in unsentData) {
+        //         val success = locationRepository.sendLocationDataToServer(dataPoint)
+        //         if (success) {
+        //             _lastSyncTime.postValue(System.currentTimeMillis())
+        //         } else {
+        //             allSuccessful = false
+        //             Timber.w("Failed to send a data point (ID: ${dataPoint.id}). Will retry later.")
+        //             break // Stop trying if one fails to avoid spamming and preserve order
+        //         }
+        //     }
+        //      _networkStatus.postValue(if(allSuccessful && unsentData.isNotEmpty()) "Sync Complete" else if (!allSuccessful) "Sync Failed" else "No data to sync")
+        val latestData = locationRepository.getLatestLocationData()
+        if (latestData != null) {
+            Timber.i("Attempting to send only the most recent data point (ID: ${latestData.id}).")
+            val success = locationRepository.sendLocationDataToServer(latestData)
+            if (success) {
+                _lastSyncTime.postValue(System.currentTimeMillis())
+                Timber.i("Most recent data point sent successfully. Clearing all cached data.")
+                _networkStatus.postValue("Sync Complete (Latest Only)")
+            } else {
+                Timber.w("Failed to send the most recent data point (ID: ${latestData.id}). Will still clear cache.")
+                _networkStatus.postValue("Sync Failed (Latest Only)")
             }
-             _networkStatus.postValue(if(allSuccessful && unsentData.isNotEmpty()) "Sync Complete" else if (!allSuccessful) "Sync Failed" else "No data to sync")
+            // Clear all cached data regardless of send success
+            locationRepository.clearAllLocationData()
         } else {
             Timber.i("No cached data to send.")
             _networkStatus.postValue("No data to sync")

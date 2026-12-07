@@ -24,13 +24,14 @@ Retrofit public transit to broadcast live location data in GTFS-RT format, assum
 - [x] way to pause transmission !! 
 - [x] better handling points when in bus ID config screen (sends unsent, doesn't get new)
 - [x] figure out what needs to be in gitignore 
-- [ ] better handling of backlog of multiple unsent points
+- [ ] better handling of backlog of multiple unsent points 
 - [ ] UNIT GODDAMN TESTING
 - [ ] BUG: swapping light/dark theme during ID config reverts ID choice
 
 ### Demo
 - [x] contact the Berkeley Transit guys
-- [ ] make a more complete example with a static GTFS feed 
+- [x] make a more complete example with a static GTFS feed 
+- [ ] validate complete example feed
 - [ ] figure out hardware 
 - [ ] figure out SIM stuff
 
