@@ -1,22 +1,26 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1600px;height:1000px;background:radial-gradient(circle at 70% 20%,#e9eef4,#c9d3de 75%);display:flex;align-items:center;justify-content:center;font-family:-apple-system,"SF Pro Display","Helvetica Neue",sans-serif;color:#101820}
-.tablet{width:1440px;height:880px;border-radius:44px;background:#05080c;padding:26px;box-shadow:0 40px 120px rgba(20,30,40,.35)}
-.screen{width:100%;height:100%;border-radius:22px;background:#f4f6f9;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
-.l{padding:70px;display:flex;flex-direction:column;justify-content:center;gap:20px}
-.k{font-size:14px;letter-spacing:1.6px;text-transform:uppercase;color:#0f8f6c;font-weight:700}
-h1{font-size:54px;letter-spacing:-1.2px;line-height:1.05}
-p{font-size:19px;color:#5a6878;line-height:1.5;max-width:470px}
-.field{margin-top:18px;background:#fff;border:1px solid #d8dee6;border-radius:18px;padding:20px 24px;max-width:470px}
-.field .lbl{font-size:13px;color:#7a8796}.field .val{font-size:30px;font-weight:700;margin-top:4px}
-.r{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;border-left:1px solid #e3e8ee}
-.dots{display:flex;gap:22px}.dots i{width:22px;height:22px;border-radius:50%;background:#101820}.dots i.e{background:none;border:2.5px solid #c2cad4}
-.pad{display:grid;grid-template-columns:repeat(3,104px);gap:18px}
-.pad div{height:104px;border-radius:50%;background:#eef1f5;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:600}
-.pad .x{background:none;font-size:18px;color:#5a6878}.pad .go{background:#0f8f6c;color:#fff;font-size:30px}
+body{width:1600px;height:1000px;background:#e9ecef;display:flex;align-items:center;justify-content:center;font-family:"Public Sans",sans-serif;color:#14212e}
+.tablet{width:1440px;height:880px;border-radius:40px;background:#2b2f33;padding:24px;box-shadow:0 24px 60px rgba(20,33,46,.18)}
+.screen{width:100%;height:100%;border-radius:18px;background:#fff;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.l{padding:80px 72px;display:flex;flex-direction:column;justify-content:center;gap:18px;background:#f6f7f8;border-right:1px solid #dfe3e8}
+.k{font-size:16px;color:#0b4f8a;font-weight:600}
+h1{font-size:50px;letter-spacing:-1.2px;line-height:1.08;font-weight:800}
+p{font-size:19px;color:#56626e;line-height:1.55;max-width:480px}
+dl{margin-top:16px;max-width:480px;border-top:1px solid #dfe3e8}
+dl div{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #dfe3e8;font-size:17px}
+dt{color:#56626e}dd{font-weight:600}
+.r{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px}
+.r .q{font-size:20px;font-weight:600}
+.dots{display:flex;gap:20px}.dots i{width:20px;height:20px;border-radius:50%;background:#14212e}.dots i.e{background:none;border:2px solid #b8c0c8}
+.pad{display:grid;grid-template-columns:repeat(3,112px);gap:14px}
+.pad div{height:84px;border-radius:8px;border:1.5px solid #d3d9df;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:600}
+.pad .x{border:0;font-size:17px;color:#56626e;font-weight:500}.pad .go{background:#0b4f8a;border-color:#0b4f8a;color:#fff;font-size:18px}
 </style></head><body><div class="tablet"><div class="screen">
-<div class="l"><div class="k">Operator access</div><h1>Configure this vehicle</h1><p>The tablet is locked to the tracker app. A hardware button combo opens this screen, and the admin PIN unlocks the Bus ID settings.</p>
-<div class="field"><div class="lbl">Current Bus ID</div><div class="val">BUS-1042</div></div></div>
-<div class="r"><div class="dots"><i></i><i></i><i></i><i class="e"></i></div>
-<div class="pad"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div class="x">Cancel</div><div>0</div><div class="go">&rarr;</div></div></div>
+<div class="l"><div class="k">Operator access</div><h1>Configure this vehicle</h1><p>The tablet stays locked to the tracker app. A hardware button combination opens this screen, and the admin PIN unlocks vehicle settings.</p>
+<dl><div><dt>Current vehicle</dt><dd>Bus 1042</dd></div><div><dt>Route</dt><dd>51B</dd></div><div><dt>Device</dt><dd>Unit T-07</dd></div></dl></div>
+<div class="r"><div class="q">Enter admin PIN</div><div class="dots"><i></i><i></i><i></i><i class="e"></i></div>
+<div class="pad"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div class="x">Cancel</div><div>0</div><div class="go">Unlock</div></div></div>
 </div></div></body></html>
